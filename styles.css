@@ -461,7 +461,7 @@ a.lockup:hover { color: var(--fg); }
 .hero > .wrap, .page-head {
   padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem);
 }
-.hero .pair { align-items: end; }
+.hero .pair { align-items: start; }
 .hero-copy { display: flex; flex-direction: column; gap: 1.5rem; }
 .hero-copy .actions { padding-top: 0.5rem; }
 /* On an offer page the price box holds the button. Below the width where the box sits beside the

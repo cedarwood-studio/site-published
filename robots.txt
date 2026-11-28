@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /resume/
+Disallow: /ai-visibility/baseline-sample-report.pdf
 
 Sitemap: https://cedarwood.studio/sitemap.xml

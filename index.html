@@ -147,7 +147,7 @@
           <h3>Whether ChatGPT names your business</h3>
         </div>
         <div class="ledger">
-          <div class="ledger-row"><span class="name"><a href="ai-visibility/">AI Visibility Baseline</a></span><span class="price">$450</span><span class="what">Who ChatGPT and other assistants name when your customers ask, and what to fix first. Report within five business days of your OK on the final list.</span></div>
+          <div class="ledger-row"><span class="name"><a href="ai-visibility/">AI Visibility Baseline</a></span><span class="price">$450</span><a class="free" href="ai-visibility/check/" data-free-check="home_services">Free check</a><span class="what">Who ChatGPT and other assistants name when your customers ask, and what to fix first. Report within five business days of your OK on the final list.</span></div>
         </div>
       </div>
     </div>
@@ -324,6 +324,7 @@
       <li><a href="build/">Custom web app</a></li>
       <li><a href="launch/">App-builder app, ready to launch</a></li>
       <li><a href="ai-visibility/">AI Visibility Baseline</a></li>
+      <li><a href="ai-visibility/check/" data-free-check="footer">Free AI visibility check</a></li>
       <li><a href="website-speed-diagnostic/">Speed Diagnostic</a></li>
       <li><a href="rails-upgrade-roadmap/">Rails Upgrade Roadmap</a></li>
       <li><a href="nodejs-upgrade-roadmap/">Node.js Upgrade Roadmap</a></li>
@@ -398,8 +399,8 @@
     if (ph) ph.capture(name, p, { transport: 'sendBeacon', send_instantly: true }); else if (queue.length < 10) queue.push([name, p]);
   }
 
-  var ALLOWED_EVENTS = { '$pageview': 1, '$pageleave': 1, sample_click: 1, order_intent: 1 };
-  var ALLOWED_PROPS = { token: 1, distinct_id: 1, offer: 1, method: 1, utm_source: 1, utm_medium: 1, utm_campaign: 1, utm_content: 1, utm_term: 1 };
+  var ALLOWED_EVENTS = { '$pageview': 1, '$pageleave': 1, sample_click: 1, order_intent: 1, free_check_click: 1 };
+  var ALLOWED_PROPS = { token: 1, distinct_id: 1, offer: 1, method: 1, placement: 1, utm_source: 1, utm_medium: 1, utm_campaign: 1, utm_content: 1, utm_term: 1 };
   // Ad click identifiers that posthog-js lifts from the address: none is wanted, whatever the ad platform appends.
   var CLICK_IDS = ['li_fat_id', 'gad_source', 'mc_cid', 'gclid', 'gclsrc', 'dclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'twclid', 'igshid', 'ttclid', 'rdt_cid', 'epik', 'qclid', 'sccid', 'oppref', 'bfcid', 'irclid', '_kx'];
   function beforeSend(cp) {
@@ -449,12 +450,14 @@
     d.head.appendChild(s);
   }
 
-  // ---- The three events. Links are read when clicked, so nothing is added to them. ----
+  // ---- The events: order_intent, sample_click and free_check_click (its placement is the link's data-free-check). Links are read when clicked, so nothing is added to them. ----
   var SAMPLE = /^https:\/\/github\.com\/cedarwood-studio\/(ci-diagnostic-sample|upgrade-roadmap-sample)(\/|$|\?|#)/;
   d.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
+    var fc = a.getAttribute('data-free-check');
+    if (fc && /^[a-z_]{1,24}$/.test(fc)) track('free_check_click', { placement: fc });
     if (/^mailto:/i.test(href) && href.indexOf('?subject=') > 0) track('order_intent', { method: 'mailto' }, 'mailto');
     else if (SAMPLE.test(href)) track('sample_click', {});
   }, true);

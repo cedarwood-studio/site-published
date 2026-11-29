@@ -43,9 +43,8 @@
 <div class="hero-copy">
   <p class="eyebrow">AI Visibility Baseline · $450 founding price</p>
   <h1>Does ChatGPT send customers to you, or to your competitor?</h1>
-  <p class="actions hero-act"><a class="cta" href="https://buy.stripe.com/28E7sM1AjfR94ii2ugdIA02">Buy the Baseline, $450</a> <a class="more" href="#get">What you get</a></p>
+  <p class="actions hero-act"><a class="cta" href="https://buy.stripe.com/28E7sM1AjfR94ii2ugdIA02">Buy the Baseline, $450</a> <a class="more" href="../ai-visibility/check/" data-free-check="baseline_hero">Try the free check first</a></p>
   <p class="note">Your money back if you tell us within 30 days of getting the report that it wasn't worth the price.</p>
-  <p class="note">There's also a <a href="../ai-visibility/check/">free check</a>: three of your questions, asked once.</p>
   <p class="lead measure">When someone asks an assistant who to hire for what you do, the answer names a few businesses. The AI Visibility Baseline finds out whether yours is one of them. We ask ChatGPT, Claude and Perplexity the questions your customers ask, several times each, and report who gets named, from which page, and what the answers get wrong about you, with fixes ranked by the evidence behind them.</p>
   <p class="updated">Last updated <time datetime="2026-11-28">November 28, 2026</time></p>
 </div>
@@ -66,6 +65,7 @@
   <div class="sheet-foot">
     <a class="cta block" href="https://buy.stripe.com/28E7sM1AjfR94ii2ugdIA02">Buy the Baseline, $450</a>
     <span class="note">By card through Stripe. By buying you accept the <a href="../terms/#ai-visibility">terms</a>. <a href="#buy">How it works</a>.</span>
+    <a class="more" href="../ai-visibility/check/" data-free-check="baseline_hero">Try the free check first</a>
   </div>
 </aside>
 </div></section>
@@ -78,7 +78,7 @@
   <div class="split-body prose">
   <ul>
     <li><strong>A report on what the assistants say.</strong> The first page says how many of your customers' questions get an answer that names you, who gets named instead and from which of their pages, and any wrong facts about you, such as old hours, a wrong phone number or a service you don't offer.</li>
-    <li><strong>Fixes, ranked by the evidence behind them.</strong> Each fix says how strong that evidence is, from documented by the assistants' own makers down to unproven. They're split into changes to your website and the steps that are yours to take, like your Google Business Profile, Yelp and reviews. Much of what's sold as AI SEO has no published evidence behind it. Google says there are "no additional requirements to appear in AI Overviews or AI Mode, nor other special optimizations necessary" (<a href="https://developers.google.com/search/docs/appearance/ai-features">Google Search Central</a>). The report says so for any popular fix that has none.</li>
+    <li><strong>Fixes, ranked by the evidence behind them.</strong> Each fix says how strong that evidence is, from documented by the assistants' own makers down to unproven. They're split into changes to your website and the steps that are yours to take, like your Google Business Profile, Yelp and reviews. Much of what's sold as AI SEO has no published evidence behind it. Google says there are "no additional requirements to appear in AI Overviews or AI Mode, nor other special optimizations necessary" (<a href="https://developers.google.com/search/docs/appearance/ai-features">Google Search Central</a>).</li>
     <li><strong>Every answer, word for word.</strong> The assistants' full answers come in an appendix.</li>
     <li><strong>A check that the assistants can reach and read your site,</strong> and that the facts about you match across your website and listings.</li>
     <li><strong>A video walkthrough</strong> of your report, a bonus for founding customers.</li>
@@ -132,7 +132,7 @@
     <h2>How it works</h2>
   </div>
   <div class="split-body prose">
-  <p>There's no call to book. We work with businesses only, and the <a href="../terms/#ai-visibility">terms</a> apply.</p>
+  <p>We work with businesses only, and the <a href="../terms/#ai-visibility">terms</a> apply.</p>
   <ol class="steps">
     <li><strong>Pay $450</strong> by card through Stripe.</li>
     <li><strong>Tell us about your business.</strong> Right after you pay, a form asks ten questions about your business and your customers. It takes about 20 minutes, on a phone or a computer.</li>
@@ -152,7 +152,8 @@
   <div class="stack stack-3">
   <h2 id="next-h">Next step</h2>
   <p class="measure">Pay $450 by card, answer ten questions about your business, and have your report within five business days of your OK on the final list.</p>
-  <p><a class="cta" href="https://buy.stripe.com/28E7sM1AjfR94ii2ugdIA02">Buy the Baseline, $450</a></p>
+  <p class="actions"><a class="cta" href="https://buy.stripe.com/28E7sM1AjfR94ii2ugdIA02">Buy the Baseline, $450</a> <a class="more" href="../ai-visibility/check/" data-free-check="baseline_close">Try the free check first</a></p>
+  <p class="note">We ask three questions once each and email your result within the hour.</p>
   </div>
   <div class="lockup-stacked" aria-hidden="true">
     <span class="lockup-name"><span>Cedarwood</span><span>Studio<span class="stop"></span></span></span>
@@ -169,6 +170,7 @@
       <li><a href="../build/">Custom web app</a></li>
       <li><a href="../launch/">App-builder app, ready to launch</a></li>
       <li><a href="../ai-visibility/">AI Visibility Baseline</a></li>
+      <li><a href="../ai-visibility/check/" data-free-check="footer">Free AI visibility check</a></li>
       <li><a href="../website-speed-diagnostic/">Speed Diagnostic</a></li>
       <li><a href="../rails-upgrade-roadmap/">Rails Upgrade Roadmap</a></li>
       <li><a href="../nodejs-upgrade-roadmap/">Node.js Upgrade Roadmap</a></li>
@@ -243,8 +245,8 @@
     if (ph) ph.capture(name, p, { transport: 'sendBeacon', send_instantly: true }); else if (queue.length < 10) queue.push([name, p]);
   }
 
-  var ALLOWED_EVENTS = { '$pageview': 1, '$pageleave': 1, sample_click: 1, order_intent: 1 };
-  var ALLOWED_PROPS = { token: 1, distinct_id: 1, offer: 1, method: 1, utm_source: 1, utm_medium: 1, utm_campaign: 1, utm_content: 1, utm_term: 1 };
+  var ALLOWED_EVENTS = { '$pageview': 1, '$pageleave': 1, sample_click: 1, order_intent: 1, free_check_click: 1 };
+  var ALLOWED_PROPS = { token: 1, distinct_id: 1, offer: 1, method: 1, placement: 1, utm_source: 1, utm_medium: 1, utm_campaign: 1, utm_content: 1, utm_term: 1 };
   // Ad click identifiers that posthog-js lifts from the address: none is wanted, whatever the ad platform appends.
   var CLICK_IDS = ['li_fat_id', 'gad_source', 'mc_cid', 'gclid', 'gclsrc', 'dclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'twclid', 'igshid', 'ttclid', 'rdt_cid', 'epik', 'qclid', 'sccid', 'oppref', 'bfcid', 'irclid', '_kx'];
   function beforeSend(cp) {
@@ -294,12 +296,14 @@
     d.head.appendChild(s);
   }
 
-  // ---- The three events. Links are read when clicked, so nothing is added to them. ----
+  // ---- The events: order_intent, sample_click and free_check_click (its placement is the link's data-free-check). Links are read when clicked, so nothing is added to them. ----
   var SAMPLE = /^https:\/\/github\.com\/cedarwood-studio\/(ci-diagnostic-sample|upgrade-roadmap-sample)(\/|$|\?|#)/;
   d.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
+    var fc = a.getAttribute('data-free-check');
+    if (fc && /^[a-z_]{1,24}$/.test(fc)) track('free_check_click', { placement: fc });
     if (/^mailto:/i.test(href) && href.indexOf('?subject=') > 0) track('order_intent', { method: 'mailto' }, 'mailto');
     else if (SAMPLE.test(href)) track('sample_click', {});
   }, true);

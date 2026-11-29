@@ -872,6 +872,10 @@ a, .cta, .scorecard button { transition: color 120ms linear, background-color 12
 .door .ledger .price { flex: 0 0 auto; text-align: right; order: 0; }
 .door .ledger .what { flex: 1 1 100%; order: 3; font-size: var(--t-s); color: var(--fg-2); }
 .door .ledger-row .name a { font-size: 1.4375rem; }
+/* A free first step beside a service's price (src/services.json "free"). */
+.ledger .free { flex: 0 0 auto; order: 0; font-size: var(--t-s); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ledger .free:hover { color: var(--accent); }
+@media (max-width: 40rem) { .ledger .free { order: 2; } .ledger .price:has(+ .free) { flex: 0 0 auto; } }
 
 /* 03: a screenshot in a frame (the report card's border and flat shadow), beside stat tiles.
    One <picture> picks the year view or, below 40rem, the phone screenshot, so only one image loads. */

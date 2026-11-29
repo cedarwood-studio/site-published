@@ -237,12 +237,14 @@ h2 { font-size: var(--t-l); line-height: 1.15; letter-spacing: -0.01em; }
 h3 { font-size: 1.4375rem; line-height: 1.2; }
 
 a { color: var(--fg); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: var(--accent); }
+a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+/* On the Ink grounds (closing band, footer) the light theme's Heartwood is too dark to see as a ring. */
+.band.ink :focus-visible, .site-footer :focus-visible { outline-color: var(--heartwood-on-ink); }
 
 strong { font-weight: 600; }
 
@@ -388,9 +390,13 @@ a.lockup:hover { color: var(--fg); }
 .lockup-stacked .stop { background: var(--stop-on-ink); }
 
 .site-nav ul { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
-.site-nav a { display: inline-block; padding: 0.75rem 0; color: var(--fg); text-decoration: none; font-size: var(--t-s); }
-.site-nav a:hover { color: var(--accent); }
+/* Header links read as links in both themes (Jack's review, 2026-11-29: they did not look clickable): underlined at rest,
+   Heartwood with a heavier underline on hover, and the shared focus ring. The button keeps its own look. */
+.site-nav a { display: inline-block; padding: 0.75rem 0; color: var(--fg); font-size: var(--t-s); font-weight: 500;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--fg-2); }
+.site-nav a:hover { color: var(--accent); text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .site-nav a[aria-current="page"] { color: var(--accent); }
+.site-nav a.cta { text-decoration: none; }
 .site-nav a.cta { padding: 0 1.125rem; display: inline-flex; color: var(--btn-fg); }
 @media (max-width: 1180px) {
   .masthead-in { gap: 0.5rem 1rem; }
@@ -446,7 +452,7 @@ a.lockup:hover { color: var(--fg); }
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.cta.quiet:hover, .more:hover { background: transparent; color: var(--accent); }
+.cta.quiet:hover, .more:hover { background: transparent; color: var(--accent); text-decoration-thickness: 2px; }
 .cta.quiet::after, .more::after { content: "\2192"; font-family: var(--font-mono); font-weight: 400; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
@@ -578,7 +584,8 @@ a.lockup:hover { color: var(--fg); }
 .ledger-row .name, .ledger-row .name a, .ledger-row h2 {
   font-family: var(--font-display); font-size: 1.625rem; line-height: 1.15; letter-spacing: 0; text-decoration: none;
 }
-.ledger-row .name a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.ledger-row .name a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--fg-2); }
+.ledger-row .name a:hover { color: var(--accent); text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .ledger .what { flex: 2 1 18.75rem; }
 .ledger .price {
   flex: 0 0 6rem; text-align: right;
@@ -865,6 +872,9 @@ a, .cta, .scorecard button { transition: color 120ms linear, background-color 12
   .build-grid.with-shot .kinds > li:nth-child(even) { padding-left: 0; border-left: 0; }
 }
 
+/* Proof on the home page: the same ruled tiles, each ending in its link. */
+.kinds.proof > li .more { margin-top: auto; padding-top: 0.25rem; font-size: var(--t-s); color: var(--fg); }
+
 /* 02: two doors, each a group label, a heading and its ledger rows. The doors stack on a phone. */
 /* The doors sit in columns (.doors-col), each a stack, so a short door is followed at once by the next one
    in its column instead of waiting for the taller door beside it (Jack, 2026-11-29). Add a new door to the
@@ -941,7 +951,7 @@ a, .cta, .scorecard button { transition: color 120ms linear, background-color 12
 /* --- home page: the Drafting Table (Jack, 2026-11-28) ---------------------
    Drafting paper under a surveyor's instruments: paper grain, a graph grid behind the hero, a faint
    station numeral behind each numbered band, a dimension line under each band heading that fills one
-   seventh more per band, registration crosses at the corners of the boxes, and a scale whose cursor
+   fifth more per band, registration crosses at the corners of the boxes, and a scale whose cursor
    follows the scroll on a desktop. Everything is scoped to the home page's body, drawn in CSS and kept
    out of the accessibility tree. Each block eases in once as it comes into view: a few lines of script
    at the top of the home page set .dt-rv on the root and add .dt-in to a block when it is well inside
@@ -965,7 +975,9 @@ a, .cta, .scorecard button { transition: color 120ms linear, background-color 12
 [data-asset="page-home"] .band.ink,
 [data-asset="page-home"] .site-footer { background-image: var(--grain-light); background-size: 96px; }
 
-/* Station numerals: 01 to 07 behind the numbered bands, from a CSS counter (the closing band has none).
+/* Station numerals: 01 to 05 behind the numbered bands, from a CSS counter (the closing band has none). They are the
+   only band numbers on the page: the small mono numbers in the rail went on 2026-11-29 (Jack's review: the header
+   carried the same number twice beside the bar).
    The empty alternative text after the slash keeps them out of the accessibility tree. */
 [data-asset="page-home"] main { counter-reset: station; }
 [data-asset="page-home"] main > .band { position: relative; }
@@ -981,23 +993,17 @@ a, .cta, .scorecard button { transition: color 120ms linear, background-color 12
 }
 
 /* The dimension line under each band heading: end ticks, a hairline, and a Heartwood bar that fills
-   one seventh per band. Each band sets its own --b, so a band added later takes a number, not a position. */
+   one fifth per band. Each band sets its own --b, so a band added later takes a number, not a position. */
 [data-asset="page-home"] main > .band .split-body::after {
   content: ""; display: block; height: 15px; margin-top: 1.75rem; max-width: 34rem;
   background:
     linear-gradient(var(--line-strong), var(--line-strong)) 0 0 / 1.5px 100% no-repeat,
     linear-gradient(var(--line-strong), var(--line-strong)) 100% 0 / 1.5px 100% no-repeat,
     linear-gradient(var(--line-strong), var(--line-strong)) 0 0 / 100% 1.5px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) 0 0 / calc(var(--b, 1) * 100% / 7) 3px no-repeat;
+    linear-gradient(var(--accent), var(--accent)) 0 0 / calc(var(--b, 1) * 100% / 5) 3px no-repeat;
 }
-#build { --b: 1; } #services { --b: 2; } #work { --b: 3; } #how { --b: 4; } #trust { --b: 5; } #measured { --b: 6; } #studio { --b: 7; }
+#services { --b: 1; } #how { --b: 2; } #trust { --b: 3; } #proof { --b: 4; } #studio { --b: 5; }
 
-/* A scale bar of alternating cells under band 01's lead statement. */
-[data-asset="page-home"] #build .statement::after {
-  content: ""; display: block; width: min(264px, 100%); height: 12px; margin-top: 2rem;
-  border: 1.5px solid var(--line-strong);
-  background: repeating-linear-gradient(to right, var(--line-strong) 0 22px, transparent 22px 44px);
-}
 
 /* The hero sits on a 64px graph grid that fades out toward the fold. The fade is a ground-colored
    gradient laid over the grid, not a mask: a mask over the whole hero is costly to composite on a phone. */
@@ -1044,7 +1050,7 @@ a, .cta, .scorecard button { transition: color 120ms linear, background-color 12
     position: absolute; left: -0.2rem; font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: 0.06em; color: var(--fg-2);
   }
   .dt-ruler::before { content: "01" / ""; top: -1.4rem; }
-  .dt-ruler::after { content: "07" / ""; bottom: -1.4rem; }
+  .dt-ruler::after { content: "05" / ""; bottom: -1.4rem; }
   .dt-ruler .minor, .dt-ruler .major { position: absolute; left: 0; top: 0; bottom: 0; }
   .dt-ruler .minor { width: 7px; background: repeating-linear-gradient(to bottom, var(--line) 0 1.5px, transparent 1.5px 13px); }
   .dt-ruler .major { width: 14px; background: repeating-linear-gradient(to bottom, var(--line-strong) 0 1.5px, transparent 1.5px 65px); }

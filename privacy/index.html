@@ -52,7 +52,7 @@
   <div class="split-body prose">
   <h2>Cookies and visit counting</h2>
   <p>This site sets no cookies and stores nothing in your browser.</p>
-  <p>We count visits with PostHog, hosted in the EU. To count a visitor without a cookie, PostHog combines your IP address and browser details into a code that changes every day, and it doesn't keep the IP address. It records the page, the site that sent you, the campaign tag in the link, your browser (with its operating system, screen size, language and time zone), your country, how far you scrolled before you left, and whether you clicked a sample report, clicked the email button, clicked a link to the free check, or copied our email address or subject. It never receives your name, your email address or anything you send us.</p>
+  <p>We count visits with PostHog, hosted in the EU. To count a visitor without a cookie, PostHog combines your IP address and browser details into a code that changes every day, and it doesn't keep the IP address. It records the page, the site that sent you, the campaign tag in the link, your browser (with its operating system, screen size, language and time zone), your country, how far you scrolled before you left, and whether you clicked a sample report, clicked the email button, clicked a link to the free check, clicked a link to book a call (booking happens on Google's page, under Google's privacy policy), or copied our email address or subject. It never receives your name, your email address or anything you send us.</p>
   <p>If your browser sends Global Privacy Control or Do Not Track, the counter doesn't load. To opt out, turn either one on in your browser. We don't use advertising pixels, and we don't share visit data with ad platforms.</p>
 
   <h2>Hosting</h2>
@@ -172,7 +172,7 @@
     if (ph) ph.capture(name, p, { transport: 'sendBeacon', send_instantly: true }); else if (queue.length < 10) queue.push([name, p]);
   }
 
-  var ALLOWED_EVENTS = { '$pageview': 1, '$pageleave': 1, sample_click: 1, order_intent: 1, free_check_click: 1 };
+  var ALLOWED_EVENTS = { '$pageview': 1, '$pageleave': 1, sample_click: 1, order_intent: 1, free_check_click: 1, book_call_click: 1 };
   var ALLOWED_PROPS = { token: 1, distinct_id: 1, offer: 1, method: 1, placement: 1, utm_source: 1, utm_medium: 1, utm_campaign: 1, utm_content: 1, utm_term: 1 };
   // Ad click identifiers that posthog-js lifts from the address: none is wanted, whatever the ad platform appends.
   var CLICK_IDS = ['li_fat_id', 'gad_source', 'mc_cid', 'gclid', 'gclsrc', 'dclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'twclid', 'igshid', 'ttclid', 'rdt_cid', 'epik', 'qclid', 'sccid', 'oppref', 'bfcid', 'irclid', '_kx'];
@@ -223,7 +223,7 @@
     d.head.appendChild(s);
   }
 
-  // ---- The events: order_intent, sample_click and free_check_click (its placement is the link's data-free-check). Links are read when clicked, so nothing is added to them. ----
+  // ---- The events: order_intent, sample_click, free_check_click (its placement is the link's data-free-check) and book_call_click (data-book-call). Links are read when clicked, so nothing is added to them. ----
   var SAMPLE = /^https:\/\/github\.com\/cedarwood-studio\/(ci-diagnostic-sample|upgrade-roadmap-sample)(\/|$|\?|#)/;
   d.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
@@ -231,6 +231,8 @@
     var href = a.getAttribute('href') || '';
     var fc = a.getAttribute('data-free-check');
     if (fc && /^[a-z_]{1,24}$/.test(fc)) track('free_check_click', { placement: fc });
+    var bc = a.getAttribute('data-book-call');
+    if (bc && /^[a-z_]{1,24}$/.test(bc)) track('book_call_click', { placement: bc });
     if (/^mailto:/i.test(href) && href.indexOf('?subject=') > 0) track('order_intent', { method: 'mailto' }, 'mailto');
     else if (SAMPLE.test(href)) track('sample_click', {});
   }, true);

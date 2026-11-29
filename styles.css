@@ -859,7 +859,11 @@ a, .cta, .scorecard button { transition: color 120ms linear, background-color 12
 }
 
 /* 02: two doors, each a group label, a heading and its ledger rows. The doors stack on a phone. */
+/* The doors sit in columns (.doors-col), each a stack, so a short door is followed at once by the next one
+   in its column instead of waiting for the taller door beside it (Jack, 2026-11-29). Add a new door to the
+   shorter column. On a phone the columns stack in source order. */
 .doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr)); gap: 3rem 3.5rem; align-items: start; }
+.doors-col { display: flex; flex-direction: column; gap: 3rem; min-width: 0; }
 .door { display: flex; flex-direction: column; gap: 1rem; }
 .door-head { display: flex; flex-direction: column; gap: 0.5rem; }
 .door-head h3 { font-size: 1.75rem; line-height: 1.12; }
@@ -927,25 +931,28 @@ a, .cta, .scorecard button { transition: color 120ms linear, background-color 12
    Drafting paper under a surveyor's instruments: paper grain, a graph grid behind the hero, a faint
    station numeral behind each numbered band, a dimension line under each band heading that fills one
    seventh more per band, registration crosses at the corners of the boxes, and a scale whose cursor
-   follows the scroll. Everything is scoped to the home page's body and drawn in CSS: no script, no
-   image request, nothing in the accessibility tree. All motion runs on scroll-driven animations of
-   transform and opacity, which the browser runs off the main thread; where those are unsupported,
-   or the reader asks for reduced motion, the page is static and complete. */
+   follows the scroll on a desktop. Everything is scoped to the home page's body, drawn in CSS and kept
+   out of the accessibility tree. Each block eases in once as it comes into view: a few lines of script
+   at the top of the home page set .dt-rv on the root and add .dt-in to a block when it is well inside
+   the screen. Without the script, or under reduced motion, nothing is hidden and nothing moves.
+   Nothing on a phone is tied to the scroll position (2026-11-29: the scroll-linked cursor, the masked
+   hero grid and the filtered SVG grain went with the jitter Jack still saw at the top of the page). */
 
 :root {
-  /* Grain: a 160px fractal-noise tile as an SVG data URI, drawn as dark specks on light grounds and light
-     specks on Ink. It is a background, so it scrolls with the page and never repaints or blends on scroll. */
-  --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.09 0 0 0 0.09'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.09 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Grain: a 192px noise tile drawn at 96px (two pixels per CSS pixel), dark specks for light grounds and
+     light specks for Ink. A plain PNG, because an SVG noise filter is re-run by some engines whenever a tile
+     is painted. It is a background, so it scrolls with the page and never blends on scroll. */
+  --grain-dark: url("texture/grain-dark.png");
+  --grain-light: url("texture/grain-light.png");
   --grain: var(--grain-dark);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --grain: var(--grain-light); } }
 :root[data-theme="dark"] { --grain: var(--grain-light); }
 
-[data-asset="page-home"] { background-image: var(--grain); }
-[data-asset="page-home"] .band.bench { background-image: var(--grain); }
+[data-asset="page-home"] { background-image: var(--grain); background-size: 96px; }
+[data-asset="page-home"] .band.bench { background-image: var(--grain); background-size: 96px; }
 [data-asset="page-home"] .band.ink,
-[data-asset="page-home"] .site-footer { background-image: var(--grain-light); }
+[data-asset="page-home"] .site-footer { background-image: var(--grain-light); background-size: 96px; }
 
 /* Station numerals: 01 to 07 behind the numbered bands, from a CSS counter (the closing band has none).
    The empty alternative text after the slash keeps them out of the accessibility tree. */
@@ -981,16 +988,16 @@ a, .cta, .scorecard button { transition: color 120ms linear, background-color 12
   background: repeating-linear-gradient(to right, var(--line-strong) 0 22px, transparent 22px 44px);
 }
 
-/* The hero sits on a 64px graph grid that fades out toward the fold. */
+/* The hero sits on a 64px graph grid that fades out toward the fold. The fade is a ground-colored
+   gradient laid over the grid, not a mask: a mask over the whole hero is costly to composite on a phone. */
 .hero.home { position: relative; }
 .hero.home::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
+    linear-gradient(to bottom, transparent 45%, var(--bg) 95%),
     repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 64px),
     repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 64px);
   opacity: 0.55;
-  -webkit-mask-image: linear-gradient(#000 45%, transparent 95%);
-  mask-image: linear-gradient(#000 45%, transparent 95%);
 }
 .hero.home > .wrap { position: relative; z-index: 1; }
 
@@ -1006,8 +1013,9 @@ a, .cta, .scorecard button { transition: color 120ms linear, background-color 12
 [data-asset="page-home"] :is(.sheet, .frame, .report-card, .guarantee)::after { bottom: -1rem; right: -0.55rem; }
 
 /* The instruments: a tick scale across the top of the screen below 80rem, a ruler down the left edge
-   from 80rem. Each has a Heartwood cursor that follows the scroll, drawn as a hairline at one edge of a
-   full-size track so the animation moves it by a percentage of the track. Static without support. */
+   from 80rem. On a device with a mouse or trackpad each has a Heartwood cursor that follows the scroll,
+   drawn as a hairline at one edge of a full-size track so the animation moves it by a percentage of the
+   track. On a touch screen, without support, or under reduced motion the instruments are static. */
 .dt-scale, .dt-ruler { display: none; }
 @media (max-width: 79.99rem) {
   .dt-scale {
@@ -1033,14 +1041,41 @@ a, .cta, .scorecard button { transition: color 120ms linear, background-color 12
 .dt-cursor { display: none; }
 @keyframes dt-across { from { transform: translateX(0); } to { transform: translateX(calc(100% - 2px)); } }
 @keyframes dt-down { from { transform: translateY(0); } to { transform: translateY(calc(100% - 1.5px)); } }
-@keyframes dt-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
     .dt-scale .dt-cursor { display: block; position: absolute; inset: 0; border-left: 2px solid var(--accent); animation: dt-across linear both; animation-timeline: scroll(root block); }
     .dt-ruler .dt-cursor { display: block; position: absolute; left: -5px; top: 0; width: 24px; height: 100%; border-top: 1.5px solid var(--accent); animation: dt-down linear both; animation-timeline: scroll(root block); }
-    /* Each block of a band rises into place as it enters the screen, tied to the scroll position. */
-    [data-asset="page-home"] main > .band > .wrap > * { animation: dt-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
   }
+}
+
+/* The ease-in. Each block of a band (main > .band > .wrap > *) starts 24px low and transparent; once its top is 8% of the
+   screen inside the bottom edge (EDGE in the script at the top of src/pages/home.body.html) it rises and fades in over 600ms
+   on an ease-out curve, once. Rows inside a list follow in turn, 80ms apart. Time-based transitions of transform and
+   opacity only, so the compositor runs them and nothing is laid out again. A block carries will-change (.dt-near) only
+   from half a screen before it shows until its rise is over, so few layers exist at any time. The start state applies
+   only under .dt-rv, which the script sets after checking that it can reveal and that motion is welcome; a focused
+   element shows at once. */
+.dt-rv [data-asset="page-home"] main > .band > .wrap > *,
+.dt-rv [data-asset="page-home"] main > .band > .wrap :is(.kinds, .checks, .steps, .stats, .doors-col) > * {
+  transition: opacity 600ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.dt-rv [data-asset="page-home"] main > .band > .wrap > :not(.dt-in) { opacity: 0; transform: translate3d(0, 24px, 0); }
+.dt-rv [data-asset="page-home"] main > .band > .wrap > :not(.dt-in) :is(.kinds, .checks, .stats, .doors-col) > *,
+.dt-rv [data-asset="page-home"] main > .band > .wrap > :is(.steps, .checks):not(.dt-in) > * { opacity: 0; transform: translate3d(0, 16px, 0); }
+.dt-rv [data-asset="page-home"] main > .band > .wrap :is(.kinds, .checks, .steps, .stats, .doors-col) > :nth-child(2) { transition-delay: 80ms; }
+.dt-rv [data-asset="page-home"] main > .band > .wrap :is(.kinds, .checks, .steps, .stats, .doors-col) > :nth-child(3) { transition-delay: 160ms; }
+.dt-rv [data-asset="page-home"] main > .band > .wrap :is(.kinds, .checks, .steps, .stats, .doors-col) > :nth-child(4) { transition-delay: 240ms; }
+.dt-rv [data-asset="page-home"] main > .band > .wrap :is(.kinds, .checks, .steps, .stats, .doors-col) > :nth-child(5) { transition-delay: 320ms; }
+.dt-rv [data-asset="page-home"] main > .band > .wrap :is(.kinds, .checks, .steps, .stats, .doors-col) > :nth-child(n+6) { transition-delay: 400ms; }
+.dt-rv [data-asset="page-home"] main > .band > .wrap > .dt-near,
+.dt-rv [data-asset="page-home"] main > .band > .wrap > .dt-near :is(.kinds, .checks, .stats, .doors-col) > *,
+.dt-rv [data-asset="page-home"] main > .band > .wrap > .dt-near:is(.steps, .checks) > * { will-change: opacity, transform; }
+.dt-rv [data-asset="page-home"] main > .band > .wrap > :focus-within,
+.dt-rv [data-asset="page-home"] main > .band > .wrap > :focus-within :is(.kinds, .checks, .stats, .doors-col) > *,
+.dt-rv [data-asset="page-home"] main > .band > .wrap > :is(.steps, .checks):focus-within > * { opacity: 1; transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dt-rv [data-asset="page-home"] main > .band > .wrap > *,
+  .dt-rv [data-asset="page-home"] main > .band > .wrap :is(.kinds, .checks, .steps, .stats, .doors-col) > * { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 
 /* --- print ---------------------------------------------------------------- */
@@ -1048,7 +1083,8 @@ a, .cta, .scorecard button { transition: color 120ms linear, background-color 12
 @media print {
   body { background: #fff; color: #000; }
   .site-nav, .skip, .scorecard button, .dt-scale, .dt-ruler { display: none; }
-  [data-asset="page-home"] main > .band > .wrap > * { animation: none !important; opacity: 1; transform: none; }
+  [data-asset="page-home"] main > .band > .wrap > *,
+  [data-asset="page-home"] main > .band > .wrap :is(.kinds, .checks, .steps, .stats, .doors-col) > * { opacity: 1 !important; transform: none !important; transition: none !important; }
   .report-card { box-shadow: none; }
 }
 

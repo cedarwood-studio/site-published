@@ -41,6 +41,35 @@
 </header>
 
 <main id="main">
+<script data-reveal>
+/* The home page's ease-in (styles.css, "the Drafting Table"). Only when it can reveal and motion is welcome: mark the root so
+   blocks start hidden; promote a block when it is within half a screen of view, show it once its top is EDGE inside the
+   bottom of the screen, and drop the promotion when its rise is over. */
+(function (d, w) {
+  var EDGE = '8%', root = d.documentElement;
+  if (!('IntersectionObserver' in w) || !w.matchMedia || w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.classList.add('dt-rv');
+  d.addEventListener('DOMContentLoaded', function () {
+    try {
+      var blocks = [].slice.call(d.querySelectorAll('main > .band > .wrap > *')), left = blocks.length;
+      var near = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('dt-near'); near.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px 50% 0px' });
+      var show = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var b = e.target;
+          if (!e.isIntersecting && e.boundingClientRect.bottom > 0) return;   /* above the screen on load: show at once */
+          b.classList.add('dt-near', 'dt-in');
+          show.unobserve(b);
+          setTimeout(function () { b.classList.remove('dt-near'); }, 1200);
+          if (--left === 0) { show.disconnect(); near.disconnect(); }
+        });
+      }, { rootMargin: '0px 0px -' + EDGE + ' 0px' });
+      blocks.forEach(function (b) { near.observe(b); show.observe(b); });
+    } catch (err) { root.classList.remove('dt-rv'); }
+  });
+})(document, window);
+</script>
 <div class="dt-scale" aria-hidden="true"><span class="dt-cursor"></span></div>
 <div class="dt-ruler" aria-hidden="true"><span class="minor"></span><span class="major"></span><span class="dt-cursor"></span></div>
 
@@ -103,34 +132,38 @@
     </div>
   </div>
   <div class="doors">
-    <div class="door">
-      <div class="door-head">
-        <span class="ledger-group">No app yet, or one made in an app builder</span>
-        <h3>A new app, or one finished for launch</h3>
+    <div class="doors-col">
+      <div class="door">
+        <div class="door-head">
+          <span class="ledger-group">No app yet, or one made in an app builder</span>
+          <h3>A new app, or one finished for launch</h3>
+        </div>
+        <div class="ledger">
+          <div class="ledger-row"><span class="name"><a href="build/">Custom web app</a></span><span class="price">From $2,500</span><span class="what">Built new to a written scope. Tested, backed up, and yours once it's paid for.</span></div>
+          <div class="ledger-row"><span class="name"><a href="launch/">App-builder app, ready to launch</a></span><span class="price">From $2,500</span><span class="what">An app made in Lovable, Replit, Bolt or Base44, finished and secured before real people use it.</span></div>
+        </div>
       </div>
-      <div class="ledger">
-        <div class="ledger-row"><span class="name"><a href="build/">Custom web app</a></span><span class="price">From $2,500</span><span class="what">Built new to a written scope. Tested, backed up, and yours once it's paid for.</span></div>
-        <div class="ledger-row"><span class="name"><a href="launch/">App-builder app, ready to launch</a></span><span class="price">From $2,500</span><span class="what">An app made in Lovable, Replit, Bolt or Base44, finished and secured before real people use it.</span></div>
+      <div class="door">
+        <div class="door-head">
+          <span class="ledger-group">Customers who ask AI assistants who to hire</span>
+          <h3>Whether ChatGPT names your business</h3>
+        </div>
+        <div class="ledger">
+          <div class="ledger-row"><span class="name"><a href="ai-visibility/">AI Visibility Baseline</a></span><span class="price">$450</span><span class="what">Who ChatGPT and other assistants name when your customers ask, and what to fix first. Report within five business days of your OK on the final list.</span></div>
+        </div>
       </div>
     </div>
-    <div class="door">
-      <div class="door-head">
-        <span class="ledger-group">An app already running</span>
-        <h3>One specific job, with a written report</h3>
-      </div>
-      <div class="ledger">
-        <div class="ledger-row"><span class="name"><a href="rails-upgrade-roadmap/">Rails Upgrade Roadmap</a></span><span class="price">$2,500</span><span class="what">What a Rails upgrade breaks, and a staged plan. Delivered within 5 business days of payment and access.</span></div>
-        <div class="ledger-row"><span class="name"><a href="nodejs-upgrade-roadmap/">Node.js Upgrade Roadmap</a></span><span class="price">$2,500</span><span class="what">The same for a Node.js app. Delivered within 5 business days of payment and access.</span></div>
-        <div class="ledger-row"><span class="name"><a href="github-actions-ci-diagnostic/">CI Diagnostic</a></span><span class="price">$500</span><span class="what">Why GitHub Actions runs are slow or flaky, and what to change first. Delivered within 3 business days of payment and access.</span></div>
-      </div>
-    </div>
-    <div class="door">
-      <div class="door-head">
-        <span class="ledger-group">Customers who ask AI assistants who to hire</span>
-        <h3>Whether ChatGPT names your business</h3>
-      </div>
-      <div class="ledger">
-        <div class="ledger-row"><span class="name"><a href="ai-visibility/">AI Visibility Baseline</a></span><span class="price">$450</span><span class="what">Who ChatGPT and other assistants name when your customers ask, and what to fix first. Report within five business days of your OK on the final list.</span></div>
+    <div class="doors-col">
+      <div class="door">
+        <div class="door-head">
+          <span class="ledger-group">An app already running</span>
+          <h3>One specific job, with a written report</h3>
+        </div>
+        <div class="ledger">
+          <div class="ledger-row"><span class="name"><a href="rails-upgrade-roadmap/">Rails Upgrade Roadmap</a></span><span class="price">$2,500</span><span class="what">What a Rails upgrade breaks, and a staged plan. Delivered within 5 business days of payment and access.</span></div>
+          <div class="ledger-row"><span class="name"><a href="nodejs-upgrade-roadmap/">Node.js Upgrade Roadmap</a></span><span class="price">$2,500</span><span class="what">The same for a Node.js app. Delivered within 5 business days of payment and access.</span></div>
+          <div class="ledger-row"><span class="name"><a href="github-actions-ci-diagnostic/">CI Diagnostic</a></span><span class="price">$500</span><span class="what">Why GitHub Actions runs are slow or flaky, and what to change first. Delivered within 3 business days of payment and access.</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -349,7 +382,12 @@
   }
 
   // ---- The visit counter. Not loaded at all when the browser asks not to be tracked. ----
-  var optedOut = nav.globalPrivacyControl === true || nav.doNotTrack === '1' || w.doNotTrack === '1' || nav.msDoNotTrack === '1';
+  // A copy of the site opened on this machine (a local server or a file) never counts toward the real counter.
+  // Only a counter host that is itself local, as in the tests, is used from a local page.
+  var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/;
+  var localPage = loc.protocol === 'file:' || LOCAL.test(loc.hostname);
+  var localCounter = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/.test(C.api_host);
+  var optedOut = nav.globalPrivacyControl === true || nav.doNotTrack === '1' || w.doNotTrack === '1' || nav.msDoNotTrack === '1' || (localPage && !localCounter);
   var queue = [], ph = null, sent = {};
   function track(name, props, once) {
     if (optedOut || !isOffer && name === 'order_intent') return;

@@ -187,7 +187,12 @@
   }
 
   // ---- The visit counter. Not loaded at all when the browser asks not to be tracked. ----
-  var optedOut = nav.globalPrivacyControl === true || nav.doNotTrack === '1' || w.doNotTrack === '1' || nav.msDoNotTrack === '1';
+  // A copy of the site opened on this machine (a local server or a file) never counts toward the real counter.
+  // Only a counter host that is itself local, as in the tests, is used from a local page.
+  var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/;
+  var localPage = loc.protocol === 'file:' || LOCAL.test(loc.hostname);
+  var localCounter = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/.test(C.api_host);
+  var optedOut = nav.globalPrivacyControl === true || nav.doNotTrack === '1' || w.doNotTrack === '1' || nav.msDoNotTrack === '1' || (localPage && !localCounter);
   var queue = [], ph = null, sent = {};
   function track(name, props, once) {
     if (optedOut || !isOffer && name === 'order_intent') return;

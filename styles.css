@@ -477,11 +477,6 @@ a.lockup:hover { color: var(--fg); }
 @media (max-width: 61.5rem) {
   .hero-copy .hero-act { display: flex; }
 }
-/* The same buttons under the lead where the box sits beside the copy (the offer page's own order of reading). */
-.hero-copy .hero-act-wide { display: none; }
-@media (min-width: 61.51rem) {
-  .hero-copy .hero-act-wide { display: flex; }
-}
 
 .page-head { display: flex; flex-direction: column; gap: 1.5rem; }
 /* The home hero: the headline runs the full width above the paragraph and the box, so the top of

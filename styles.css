@@ -420,6 +420,13 @@ a.lockup:hover { color: var(--fg); }
   cursor: pointer;
 }
 .cta:hover { background: var(--accent); color: var(--bg); }
+.cta.ghost { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.cta.ghost:hover { background: var(--accent); color: var(--bg); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.band.ink .cta.ghost { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--paper); }
+.band.ink .cta.ghost:hover { background: var(--heartwood-on-ink); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--heartwood-on-ink); }
+/* A row of buttons: stacked full width on a phone, primary first, side by side from 40rem. */
+.actions.stack-btns .cta { width: 100%; }
+@media (min-width: 40rem) { .actions.stack-btns .cta { width: auto; } }
 .cta .amt { font-weight: 400; color: var(--btn-fg-2); }
 .cta:hover .amt { color: inherit; }
 .cta.small { min-height: 2.75rem; padding: 0.25rem 1.125rem; font-size: var(--t-s); }
@@ -469,6 +476,11 @@ a.lockup:hover { color: var(--fg); }
 .hero-copy .hero-act { display: none; padding-top: 0; }
 @media (max-width: 61.5rem) {
   .hero-copy .hero-act { display: flex; }
+}
+/* The same buttons under the lead where the box sits beside the copy (the offer page's own order of reading). */
+.hero-copy .hero-act-wide { display: none; }
+@media (min-width: 61.51rem) {
+  .hero-copy .hero-act-wide { display: flex; }
 }
 
 .page-head { display: flex; flex-direction: column; gap: 1.5rem; }
